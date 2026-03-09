@@ -68,7 +68,7 @@ app.delete('/books/:id', (req, res) => {
     }
 
     books.splice(index, 1);
-    res.status(204).send();
+    res.status(200).json({message: "Book deleted"});
 });
 
 app.post('/books/:id/details', (req, res) => {
@@ -107,6 +107,6 @@ app.delete('/books/:id/details/:detailID', (req, res) => {
 
     book.details.splice(detailIndex, 1);
 
-    res.status(204).send();
+    res.status(200).json({message: "Book deleted"});
 });
 
