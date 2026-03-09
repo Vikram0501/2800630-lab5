@@ -46,7 +46,7 @@ app.post('/books', (req, res) => {
 });
 
 app.put('/books/:id', (req, res) => {
-    const book = books.find(b=>b.id = req.params.id);
+    const book = books.find(b=>b.id === req.params.id);
 
     if (!book){
         return res.status(404).json({ error: "Book not found"});
@@ -61,7 +61,7 @@ app.put('/books/:id', (req, res) => {
 });
 
 app.delete('/books/:id', (req, res) => {
-    const index = books.findIndex(b=>b.id = req.params.id);
+    const index = books.findIndex(b=>b.id === req.params.id);
 
     if (index === -1){
         return res.status(404).json({ error: "Book not found"});
@@ -72,7 +72,7 @@ app.delete('/books/:id', (req, res) => {
 });
 
 app.post('/books/:id/details', (req, res) => {
-    const book = books.find(b=>b.id = req.params.id);
+    const book = books.find(b=>b.id === req.params.id);
 
     if (!book){
         return res.status(404).json({ error: "Book not found"});
@@ -93,7 +93,7 @@ app.post('/books/:id/details', (req, res) => {
 });
 
 app.delete('/books/:id/details/:detailID', (req, res) => {
-    const book = books.find(b=>b.id = req.params.id);
+    const book = books.find(b=>b.id === req.params.id);
 
     if (!book){
         return res.status(404).json({ error: "Book or detail not found"});
